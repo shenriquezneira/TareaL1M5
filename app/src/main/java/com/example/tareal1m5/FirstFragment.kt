@@ -14,7 +14,8 @@ import com.example.tareal1m5.databinding.FragmentFirstBinding
  */
 class FirstFragment : Fragment() {
 
-private val dataList : MutableList<String?> = ArrayList<String?>()
+    private val dataList: MutableList<String?> = ArrayList<String?>()
+    val adapterFirs = WordAdapter(setData())
     private var _binding: FragmentFirstBinding? = null
 
     // This property is only valid between onCreateView and
@@ -33,21 +34,28 @@ private val dataList : MutableList<String?> = ArrayList<String?>()
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // binding.buttonFirst.setOnClickListener { findNavController().navigate(R.id.action_FirstFragment_to_SecondFragment)
-        // }
-        binding.recycler.adapter = WordAdapter(setData())
+        binding.buttonFirst.setOnClickListener { addWord() }
 
-       // binding.recycler.setLayoutManager(LinearLayoutManager(getContext()))
+        binding.recycler.adapter = adapterFirs
+
+        // binding.recycler.setLayoutManager(LinearLayoutManager(getContext()))
         binding.recycler.setHasFixedSize(true)
+
 
     }
 
-    private fun setData(): MutableList<String?>{
-        for (i in 0..98){
+    fun addWord() {
+        dataList.add("Palabra ${dataList.count()}")
+        adapterFirs.notifyItemInserted(dataList.size - 1)
+    }
+
+    private fun setData(): MutableList<String?> {
+        for (i in 0..98) {
             dataList.add("palabra ${i}")
         }
         return dataList
     }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
