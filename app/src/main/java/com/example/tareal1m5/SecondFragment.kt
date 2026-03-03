@@ -12,8 +12,6 @@ class SecondFragment : Fragment() {
 
     private var _binding: FragmentSecondBinding? = null
 
-    // This property is only valid between onCreateView and
-    // onDestroyView.
     private val binding get() = _binding!!
 
     private var position = -1
@@ -44,10 +42,33 @@ class SecondFragment : Fragment() {
         binding.textViewMessage.text = word
         binding.editTextWord.setText(word)
 
+        binding.buttonUpdate.setOnClickListener {
+            if (position > 0) {
+                val newWord = binding.editTextWord.text.toString()
+                val bundle = Bundle()
+                bundle.putString("word", newWord)
+                bundle.putInt("index", position)
+                parentFragmentManager.setFragmentResult("updateWord", bundle)
+                parentFragmentManager.popBackStack()
+            }
+        }
+
+        binding.buttonDelete.setOnClickListener {
+            if (position > 0) {
+                val bundle = Bundle()
+                bundle.putInt("index", position)
+                parentFragmentManager.setFragmentResult("deleteWord", bundle)
+                parentFragmentManager.popBackStack()
+            }
+        }
+
     }
+
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
 }
+
+

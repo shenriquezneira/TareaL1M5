@@ -47,8 +47,30 @@ class FirstFragment : Fragment() {
 
         // binding.recycler.setLayoutManager(LinearLayoutManager(getContext()))
         // binding.recycler.setHasFixedSize(true)
-       // binding.recycler.smoothScrollToPosition(dataList.size)
+        // binding.recycler.smoothScrollToPosition(dataList.size)
 
+        parentFragmentManager.setFragmentResultListener("updateWord", this)
+        { _, result ->
+            val newWord = result.getString("word")
+            val index = result.getInt("index")
+
+            if (index in dataList.indices && newWord != null) {
+                dataList[index] = newWord
+                adapterFirs.notifyItemChanged(index)
+            }
+
+        }
+
+        parentFragmentManager.setFragmentResultListener("deleteWord", this)
+        { _, result ->
+            val index = result.getInt("index")
+
+            if (index in dataList.indices) {
+                dataList.removeAt(index)
+                adapterFirs.notifyItemChanged(index)
+            }
+
+        }
     }
 
     fun addNewWord() {
