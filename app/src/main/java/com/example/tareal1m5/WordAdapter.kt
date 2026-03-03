@@ -1,13 +1,15 @@
 package com.example.tareal1m5
 
-import android.provider.UserDictionary
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.tareal1m5.databinding.WordItemListBinding
 
-class WordAdapter(private val textWords: MutableList<String?>) :
+interface WordClickedListener{
+    fun onWordClicked(textWord: String?, index :Int?)
+}
+
+class WordAdapter(private val textWords: MutableList<String?>, private val wordClickedListener: WordClickedListener) :
     RecyclerView.Adapter<WordAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -24,6 +26,7 @@ class WordAdapter(private val textWords: MutableList<String?>) :
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val elemento = textWords.get(position)
         holder.binding.textViewMessage.setText(elemento)
+        holder.itemView.setOnClickListener { wordClickedListener.onWordClicked(elemento, position) }
 
     }
 

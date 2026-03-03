@@ -5,21 +5,29 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.tareal1m5.databinding.FragmentFirstBinding
 
-/**
- * A simple [Fragment] subclass as the default destination in the navigation.
- */
 class FirstFragment : Fragment() {
 
     private val dataList: MutableList<String?> = ArrayList<String?>()
-    val adapterFirs = WordAdapter(setData())
-    private var _binding: FragmentFirstBinding? = null
+    val adapterFirs = WordAdapter(setData(), object : WordClickedListener {
+        override fun onWordClicked(textWord: String?, index: Int?) {
+            val secondFragment = SecondFragment()
+            val bundle = Bundle()
+            bundle.putString("word", textWord)
+            bundle.putInt("index", index!!)
+            secondFragment.arguments = bundle
 
-    // This property is only valid between onCreateView and
-    // onDestroyView.
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.nav_host_fragment_content_main, secondFragment)
+                .addToBackStack(null)
+                .commit()
+        }
+    })
+    private var _binding: FragmentFirstBinding? = null
     private val binding get() = _binding!!
 
     override fun onCreateView(
@@ -28,25 +36,25 @@ class FirstFragment : Fragment() {
 
         _binding = FragmentFirstBinding.inflate(inflater, container, false)
         return binding.root
-
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.buttonFirst.setOnClickListener { addWord() }
+        binding.fab.setOnClickListener { addNewWord() }
 
         binding.recycler.adapter = adapterFirs
 
         // binding.recycler.setLayoutManager(LinearLayoutManager(getContext()))
-        binding.recycler.setHasFixedSize(true)
-
+        // binding.recycler.setHasFixedSize(true)
+       // binding.recycler.smoothScrollToPosition(dataList.size)
 
     }
 
-    fun addWord() {
+    fun addNewWord() {
         dataList.add("Palabra ${dataList.count()}")
         adapterFirs.notifyItemInserted(dataList.size - 1)
+        binding.recycler.smoothScrollToPosition(dataList.size)
     }
 
     private fun setData(): MutableList<String?> {
